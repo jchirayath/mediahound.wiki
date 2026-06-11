@@ -100,3 +100,9 @@ edits are **still in the browser** where you made them, open that browser, go to
 click **Export changes** — the merge-safe export captures everything still in `localStorage`. Drop it
 into `data/`, rebuild, and they're permanent. Going forward, use `serve --admin` to avoid the manual
 step entirely.
+
+## See also
+
+- **[[Adding Media]]** — drag-and-drop, phone upload, CSV import.
+- **[[Configuration and API Keys]]** — TMDB / OMDb / Anthropic keys (stored in the OS keychain).
+- **[[Publishing Your Catalog]]** — share your catalog on the web.
