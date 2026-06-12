@@ -26,7 +26,8 @@ A **QR code** prints in the terminal. Scan it with your phone on the **same Wi-F
 
 Click **➕ Add → 📷 Scan barcode**. Point your phone/laptop camera at the UPC/EAN on the back of a
 case (or type the digits) and the **exact release** is identified — no cover photo, no OCR guesswork.
-Music resolves via MusicBrainz/Discogs; movies via a product-name lookup, then the normal title path.
+Music resolves via MusicBrainz/Discogs; **books** by **ISBN** (a 978/979 barcode) via **Open Library**
+(auto-detected — no need to pick the type); movies via a product-name lookup, then the normal title path.
 Local decoding in a build needs the optional extra: `pip install "mediahound[barcode]"`.
 
 ## 💿 Import a Discogs collection
