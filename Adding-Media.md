@@ -1,7 +1,8 @@
 # Adding media
 
-Four ways to get titles into your catalog. All of them work in the admin console under
-`mediahound app` / `serve --admin` / the desktop app.
+Several ways to get titles into your catalog. All of them work in the admin console under
+`mediahound app` / `serve --admin` / the desktop app (the photo / scan / CSV options live under the
+**➕ Add** menu; Discogs is under **🔗 Connect**).
 
 ## ➕ Drag-and-drop photos (easiest)
 
@@ -20,6 +21,19 @@ A **QR code** prints in the terminal. Scan it with your phone on the **same Wi-F
 - Uploads are **token-protected** — only the phone that scanned the code can add photos.
 - Nothing leaves your network. Use it on a trusted Wi-Fi only.
 - API-key and Publish actions stay disabled in phone mode (localhost-only).
+
+## 📷 Scan a barcode (exact, not fuzzy)
+
+Click **➕ Add → 📷 Scan barcode**. Point your phone/laptop camera at the UPC/EAN on the back of a
+case (or type the digits) and the **exact release** is identified — no cover photo, no OCR guesswork.
+Music resolves via MusicBrainz/Discogs; movies via a product-name lookup, then the normal title path.
+Local decoding in a build needs the optional extra: `pip install "mediahound[barcode]"`.
+
+## 💿 Import a Discogs collection
+
+Already keep your records/CDs on **Discogs**? Click **🔗 Connect → Import from Discogs** (or
+`mediahound import-discogs <username>`) to pull the whole collection in with art and metadata. Add a
+Discogs token in **Settings → API keys** to raise the rate limit.
 
 ## ⬆ Import a CSV (no photos needed)
 

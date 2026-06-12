@@ -49,14 +49,28 @@ Preview the generated site locally over http (avoids `file://` fetch limits).
 > Never expose it publicly; public hosting serves the plain static files.
 
 ### Admin-console actions (under `app` / `serve --admin` / `gui`)
-- **➕ Add photos** — drag-and-drop covers (movies/music) straight into the catalog.
-- **⬆ Import list** — bulk-add titles from a CSV.
-- **⚙ Settings → API keys** — store TMDB / OMDb / Anthropic keys in the **OS keychain** (write-only).
-- **🌐 Publish** — deploy the catalog to Netlify (paste a token once) and get a shareable link.
+Grouped into a few menus to keep the bar tidy:
+- **➕ Add** — drag-and-drop **photos**, **📷 Scan barcode** (UPC/EAN → the exact release), or **import a CSV**.
+- **🔗 Connect** — **import from Discogs**, **🌐 Publish** to the web (Netlify), or **export to Letterboxd**.
+- **⤓ Export** — catalog **CSV** / **JSON**, your **edits**, or **seen** marks.
+- **💾 Backup** — back up the whole library / **data only**, or restore.
+- **📚 Library** — open / create / **switch** between catalogs (the **data directory** lives in each `config.toml`).
+- **⚙ Settings → API keys** — store TMDB / OMDb / Anthropic / **Discogs** keys in the **OS keychain** (write-only).
 - **↻ Rebuild** — re-bake the catalog from your saved edits.
+- **⭐ Personal catalog** — rate (★1–10), note, tag/shelve, and track lending; admin-only, never published.
 
 ## `mediahound import <file.csv>`
 Bulk-add movies & music from a CSV (no photos needed). `--online` enriches each row.
 
-## `mediahound export -o catalog.csv`
-Write the whole catalog to a CSV (backup / migration).
+## `mediahound import-discogs <username>`
+Import a Discogs user's record/CD collection. `--token` / `--token-from-keychain` raise the rate limit
+and enrich each release; `--offline` skips per-release lookups.
+
+## `mediahound export`
+Write the catalog out: `--format csv` (full catalog, default), `--format letterboxd` (movies → a
+Letterboxd import CSV), or `--format json`. `-o <path>` sets the output.
+
+## `mediahound backup` / `mediahound restore`
+- `mediahound backup [-o lib.zip] [--no-photos]` — zip your library (RawImages + data + config);
+  `--no-photos` is a quick, small **curation-only** backup. Secrets (`.env`) are never included.
+- `mediahound restore <backup.zip> <dir>` — re-create a library from a backup into a new folder.
