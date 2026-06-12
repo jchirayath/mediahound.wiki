@@ -21,6 +21,13 @@ Deploy the site folder to any static host:
   at it. A `netlify.toml` is scaffolded for you.
 - The site works from `file://` too (it embeds `data/bundle.js`), so you can just open `index.html`.
 
+## 📱 Install it on your phone (PWA)
+
+A published catalog is a **Progressive Web App**: open it in your phone's browser and choose
+**Add to Home Screen** — you get an app icon, a full-screen view, and offline access (the catalog is
+cached). It **auto-updates** whenever you republish. This is read-only browsing; editing still happens
+in the local app (`mediahound app`) and is then published.
+
 ## ⚠️ Never expose the admin server publicly
 
 `serve --admin` / `app` / `gui` run a **localhost-only write API** for authoring. Public hosting
