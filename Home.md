@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/jchirayath/mediahound/main/docs/brand/mediahound-icon.png" width="120" alt="MediaHound">
+  <img src="https://raw.githubusercontent.com/jchirayath/mediahound/main/docs/brand/mediahound-logo.png" width="340" alt="MediaHound">
 </p>
 
 # MediaHound Wiki
